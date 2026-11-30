@@ -6,11 +6,11 @@
 <title>Sistema de Gestión y Reserva Deportiva UCH</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#inicio"><img src="img/uch.png" alt="Logo UCH"></a>
+  <a class="brand" href="#inicio"><img src="uch.png" alt="Logo UCH"></a>
   <button class="menu-btn" id="menuBtn" aria-label="Menú">☰</button>
   <nav id="menu">
     <a href="#proyecto">El proyecto</a>
@@ -20,7 +20,7 @@
     <a href="#datos">Base de datos</a>
     <a href="#pantallas">Pantallas</a>
     <a href="#autor">Autor</a>
-    <a class="btn-manual" href="docs/Manual_Usuario_UCH_Deportes_v2.pdf" download="Manual_Usuario_UCH_Deportes_v2.pdf">Manual de usuario</a>
+    <a class="btn-manual" href="Manual_Usuario_UCH_Deportes_v2.pdf" download="Manual_Usuario_UCH_Deportes_v2.pdf">Manual de usuario</a>
   </nav>
 </header>
 
@@ -31,7 +31,7 @@
       <h2>Manual de usuario</h2>
       <p>Guía completa del sistema: cuentas, reservas, devoluciones, stock y reportes.</p>
     </div>
-    <a class="btn-descarga" href="docs/Manual_Usuario_UCH_Deportes_v2.pdf" download="Manual_Usuario_UCH_Deportes_v2.pdf">⬇ Descargar manual (PDF)</a>
+    <a class="btn-descarga" href="Manual_Usuario_UCH_Deportes_v2.pdf" download="Manual_Usuario_UCH_Deportes_v2.pdf">⬇ Descargar manual (PDF)</a>
   </div>
 </section>
 
@@ -107,8 +107,8 @@
     <article class="card"><h3>Repositorio</h3><p>Interfaces JpaRepository que guardan y consultan reservas y cuentas en MySQL.</p></article>
     <article class="card"><h3>Tecnologías</h3><p>Java 17, Spring Boot, Maven, Thymeleaf, Spring Data JPA (Hibernate) y MySQL.</p></article>
   </div>
-  <figure class="zoom"><img loading="lazy" src="img/arquitectura.png" alt="Arquitectura del sistema"><figcaption>Flujo de datos entre vistas, servicios, repositorios JPA y MySQL.</figcaption></figure>
-  <figure class="zoom"><img loading="lazy" src="img/flujo.png" alt="Flujo del proceso"><figcaption>Proceso de préstamo de equipamiento deportivo.</figcaption></figure>
+  <figure class="zoom"><img loading="lazy" src="arquitectura.png" alt="Arquitectura del sistema"><figcaption>Flujo de datos entre vistas, servicios, repositorios JPA y MySQL.</figcaption></figure>
+  <figure class="zoom"><img loading="lazy" src="flujo.png" alt="Flujo del proceso"><figcaption>Proceso de préstamo de equipamiento deportivo.</figcaption></figure>
 </section>
 
 <section class="block" id="reglas">
@@ -130,22 +130,22 @@
     <article class="card"><h3>cuentas_estudiante</h3><p>Correo institucional (clave primaria), hash de contraseña, sal y fecha de registro.</p></article>
     <article class="card"><h3>reservas</h3><p>Código RES-XXXX, código de estudiante, deporte, horas, estado, devolución, penalidad, pago, origen (Estudiante o Administrador) y correo de la cuenta.</p></article>
   </div>
-  <figure class="zoom"><img loading="lazy" src="img/modelo-bd.png" alt="Modelo relacional"><figcaption>Modelo relacional de la base de datos.</figcaption></figure>
+  <figure class="zoom"><img loading="lazy" src="modelo-bd.png" alt="Modelo relacional"><figcaption>Modelo relacional de la base de datos.</figcaption></figure>
 </section>
 
 <section class="block" id="pantallas">
   <h2>Así se <em>ve</em> el sistema</h2>
   <p class="lead">Haz clic en una imagen para ampliarla.</p>
   <div class="gallery">
-    <figure class="zoom"><img loading="lazy" src="img/login.png" alt="Login"><figcaption>Acceso estudiantil</figcaption></figure>
-    <figure class="zoom"><img loading="lazy" src="img/registrar-reserva.png" alt="Registrar reserva"><figcaption>Registrar reserva</figcaption></figure>
-    <figure class="zoom"><img loading="lazy" src="img/ticket.png" alt="Comprobante"><figcaption>Comprobante de reserva</figcaption></figure>
-    <figure class="zoom"><img loading="lazy" src="img/reservas-activas.png" alt="Reservas activas"><figcaption>Reservas activas</figcaption></figure>
+    <figure class="zoom"><img loading="lazy" src="login.png" alt="Login"><figcaption>Acceso estudiantil</figcaption></figure>
+    <figure class="zoom"><img loading="lazy" src="registrar-reserva.png" alt="Registrar reserva"><figcaption>Registrar reserva</figcaption></figure>
+    <figure class="zoom"><img loading="lazy" src="ticket.png" alt="Comprobante"><figcaption>Comprobante de reserva</figcaption></figure>
+    <figure class="zoom"><img loading="lazy" src="reservas-activas.png" alt="Reservas activas"><figcaption>Reservas activas</figcaption></figure>
   </div>
 </section>
 
 <section class="autor" id="autor">
-  <img loading="lazy" src="img/rodrigo.png" alt="Rodrigo Sebastian Manrique Esquivel">
+  <img loading="lazy" src="rodrigo.png" alt="Rodrigo Sebastian Manrique Esquivel">
   <div>
     <p class="eyebrow">Creador del proyecto</p>
     <h2>Rodrigo Sebastian Manrique Esquivel</h2>
@@ -158,11 +158,11 @@
 </section>
 
 <footer>
-  <img src="img/uch.png" alt="Logo UCH">
+  <img src="uch.png" alt="Logo UCH">
   <p>© 2026 Rodrigo Sebastian Manrique Esquivel · Universidad de Ciencias y Humanidades</p>
 </footer>
 
 <div class="lightbox" id="lightbox"><button id="lbClose" aria-label="Cerrar">&times;</button><img id="lbImg" alt=""></div>
-<script src="js/script.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
