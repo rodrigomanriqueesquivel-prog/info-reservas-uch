@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema de Gestión y Reserva Deportiva UCH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#inicio"><img src="img/uch.png" alt="Logo UCH"></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menú">☰</button>
+  <nav id="menu">
+    <a href="#proyecto">El proyecto</a>
+    <a href="#funciones">Funcionalidades</a>
+    <a href="#arquitectura">Arquitectura</a>
+    <a href="#reglas">Reglas</a>
+    <a href="#datos">Base de datos</a>
+    <a href="#pantallas">Pantallas</a>
+    <a href="#autor">Autor</a>
+    <a class="btn-manual" href="docs/Manual_Usuario_UCH_Deportes_v2.pdf" download="Manual_Usuario_UCH_Deportes_v2.pdf">Manual de usuario</a>
+  </nav>
+</header>
+
+<section class="manual-banner" id="manual">
+  <div class="manual-inner">
+    <div>
+      <p class="eyebrow">Documentación</p>
+      <h2>Manual de usuario</h2>
+      <p>Guía completa del sistema: cuentas, reservas, devoluciones, stock y reportes.</p>
+    </div>
+    <a class="btn-descarga" href="docs/Manual_Usuario_UCH_Deportes_v2.pdf" download="Manual_Usuario_UCH_Deportes_v2.pdf">⬇ Descargar manual (PDF)</a>
+  </div>
+</section>
+
+<section class="hero" id="inicio">
+  <div class="hero-img"></div>
+  <div class="hero-text">
+    <p class="eyebrow">Universidad de Ciencias y Humanidades · Área de Orientación</p>
+    <h1>Sistema de Gestión y Reserva Deportiva UCH</h1>
+    <p>Aplicación web que digitaliza la solicitud, aprobación, control y devolución de balones deportivos para estudiantes con correo institucional.</p>
+    <p class="creador">Proyecto creado por <strong>Rodrigo Sebastian Manrique Esquivel</strong></p>
+    <a class="link-cta" href="#proyecto">Conoce el proyecto <span>›</span></a>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="card"><h3>2 reservas</h3><p>máximo por día por cuenta, con validación automática de límites y stock.</p></div>
+  <div class="card"><h3>08:00 – 17:00</h3><p>horario de atención presencial para entrega y recepción de balones.</p></div>
+  <div class="card"><h3>3 deportes</h3><p>Fútbol, Vóley y Básquet, con 2 balones por deporte y cola de espera.</p></div>
+</section>
+
+<section class="block" id="proyecto">
+  <h2>Resultados que <em>entrega</em> el sistema</h2>
+  <p class="lead">Ficha general del proyecto, el problema que resuelve y hasta dónde llega.</p>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Nombre del sistema</th><td>Sistema de Gestión y Reserva Deportiva UCH</td></tr>
+      <tr><th>Empresa y área</th><td>Universidad de Ciencias y Humanidades (UCH) — Área de Orientación</td></tr>
+      <tr><th>Proceso</th><td>Solicitud y Aprobación de Equipo Deportivo</td></tr>
+      <tr><th>Creador</th><td>Rodrigo Sebastian Manrique Esquivel</td></tr>
+      <tr><th>Docente</th><td>Mag. Ing. José Antonio Castro Flores</td></tr>
+      <tr><th>Informe</th><td>30/11/2026 · Versión 1.5</td></tr>
+    </table>
+  </div>
+  <div class="cols">
+    <article class="col"><h3>Problema</h3><p>Desorden en la disponibilidad real de balones, falta de claridad sobre el orden de espera cuando no hay stock, y registro manual de devoluciones y daños.</p></article>
+    <article class="col"><h3>Objetivo</h3><p>Registrar solicitudes, validar stock y límites, gestionar la cola de espera, controlar el tiempo de préstamo y registrar devoluciones con penalidades, con ticket por cada reserva.</p></article>
+    <article class="col"><h3>Alcance</h3><p>Flujo web de reservas, ticket, origen de la reserva, devoluciones y daños, pagos, reportes y exportación del historial en PDF. Fuera de alcance: verificación física del carné en ventanilla.</p></article>
+  </div>
+</section>
+
+<section class="block alt" id="roles">
+  <h2>Dos roles, un mismo <em>proceso</em></h2>
+  <div class="cols two">
+    <article class="card"><h3>Estudiante</h3><p>Inicia sesión con su correo @uch.edu.pe, consulta disponibilidad, registra su solicitud (código de estudiante, deporte y horas) y recibe un ticket con su estado APROBADO u OBSERVADO, posición en cola y tiempo estimado.</p></article>
+    <article class="card"><h3>Administrador</h3><p>Gestiona reservas activas, registra reservas asistidas, controla stock y bajas, registra devoluciones y daños, actualiza pagos, revisa reportes y descarga el historial en PDF.</p></article>
+  </div>
+</section>
+
+<section class="block" id="funciones">
+  <h2>Funcionalidades <em>implementadas</em></h2>
+  <div class="table-wrap">
+    <table class="lista">
+      <thead><tr><th>Función</th><th>Detalle</th><th>Estado</th></tr></thead>
+      <tr><td>Registro y solicitud de reserva</td><td>Validación de código, deporte, horas, disponibilidad y ticket</td><td><span class="ok">Implementado</span></td></tr>
+      <tr><td>Reservas activas e historial</td><td>Contador de tiempo, incidencias, penalidades, pagos y modal de historial</td><td><span class="ok">Implementado</span></td></tr>
+      <tr><td>Control de stock</td><td>Inventario operativo, bajas por daño o pérdida y reabastecimiento</td><td><span class="ok">Implementado</span></td></tr>
+      <tr><td>Exportación a PDF</td><td>Historial de reservas finalizadas con incidencias y pagos</td><td><span class="ok">Implementado</span></td></tr>
+      <tr><td>Cuentas @uch.edu.pe</td><td>Registro e inicio de sesión con hash y sal, y acceso administrativo</td><td><span class="ok">Implementado</span></td></tr>
+      <tr><td>Reportes por periodo</td><td>Semana, mes, año y ciclo académico con KPIs y detalle por cuenta</td><td><span class="ok">Implementado</span></td></tr>
+      <tr><td>Persistencia en MySQL</td><td>Spring Data JPA sobre la base db_reservas_uch</td><td><span class="ok">Implementado</span></td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="block alt" id="arquitectura">
+  <h2>Arquitectura <em>MVC</em> sobre Spring Boot</h2>
+  <p class="lead">Vistas Thymeleaf, servicios con las reglas de negocio, repositorios JPA y base de datos MySQL.</p>
+  <div class="cols">
+    <article class="card"><h3>Controlador</h3><p>Controladores MVC de reservas, cuentas y reportes. Reciben las solicitudes y devuelven vistas.</p></article>
+    <article class="card"><h3>Servicio</h3><p>ProcesoService, ReglasReservaService, ReporteService y CuentaEstudianteService aplican las reglas.</p></article>
+    <article class="card"><h3>Modelo</h3><p>ReservaModelo y CuentaEstudiante, entidades JPA con el ciclo de vida de cada reserva.</p></article>
+    <article class="card"><h3>Vista</h3><p>Login, registro, reservas, stock, reportes e historial imprimible en HTML con Thymeleaf.</p></article>
+    <article class="card"><h3>Repositorio</h3><p>Interfaces JpaRepository que guardan y consultan reservas y cuentas en MySQL.</p></article>
+    <article class="card"><h3>Tecnologías</h3><p>Java 17, Spring Boot, Maven, Thymeleaf, Spring Data JPA (Hibernate) y MySQL.</p></article>
+  </div>
+  <figure class="zoom"><img loading="lazy" src="img/arquitectura.png" alt="Arquitectura del sistema"><figcaption>Flujo de datos entre vistas, servicios, repositorios JPA y MySQL.</figcaption></figure>
+  <figure class="zoom"><img loading="lazy" src="img/flujo.png" alt="Flujo del proceso"><figcaption>Proceso de préstamo de equipamiento deportivo.</figcaption></figure>
+</section>
+
+<section class="block" id="reglas">
+  <h2>Reglas de <em>negocio</em></h2>
+  <div class="cols">
+    <article class="card"><h3>Límites</h3><p>Máximo 2 reservas por día por cuenta. Duración de 1 o 2 horas. Un código de estudiante pertenece a una sola cuenta.</p></article>
+    <article class="card"><h3>Stock y cola</h3><p>2 balones por deporte. Con stock la reserva es APROBADA; sin stock queda OBSERVADA y pasa a aprobada al liberarse un balón.</p></article>
+    <article class="card"><h3>Tiempo</h3><p>Cuenta regresiva por reserva. Al terminar pasa al historial y libera el balón para la siguiente en espera.</p></article>
+    <article class="card"><h3>Cuentas</h3><p>Correo institucional con solo letras antes de @uch.edu.pe y contraseña alfanumérica de mínimo 6 caracteres.</p></article>
+    <article class="card"><h3>Seguridad</h3><p>Contraseñas con hash y sal, token de un solo uso contra envíos duplicados y acceso administrativo protegido.</p></article>
+    <article class="card"><h3>Penalidades (PEN)</h3><p>Fútbol: hueco 10.00, pelado 6.00, pérdida 20.00. Vóley: hueco 10.00, pérdida 18.00. Básquet: hueco 13.00, pérdida 20.00.</p></article>
+  </div>
+</section>
+
+<section class="block alt" id="datos">
+  <h2>Base de datos <em>db_reservas_uch</em></h2>
+  <p class="lead">Dos tablas relacionadas: cada reserva generada desde una cuenta se vincula por correo institucional.</p>
+  <div class="cols two">
+    <article class="card"><h3>cuentas_estudiante</h3><p>Correo institucional (clave primaria), hash de contraseña, sal y fecha de registro.</p></article>
+    <article class="card"><h3>reservas</h3><p>Código RES-XXXX, código de estudiante, deporte, horas, estado, devolución, penalidad, pago, origen (Estudiante o Administrador) y correo de la cuenta.</p></article>
+  </div>
+  <figure class="zoom"><img loading="lazy" src="img/modelo-bd.png" alt="Modelo relacional"><figcaption>Modelo relacional de la base de datos.</figcaption></figure>
+</section>
+
+<section class="block" id="pantallas">
+  <h2>Así se <em>ve</em> el sistema</h2>
+  <p class="lead">Haz clic en una imagen para ampliarla.</p>
+  <div class="gallery">
+    <figure class="zoom"><img loading="lazy" src="img/login.png" alt="Login"><figcaption>Acceso estudiantil</figcaption></figure>
+    <figure class="zoom"><img loading="lazy" src="img/registrar-reserva.png" alt="Registrar reserva"><figcaption>Registrar reserva</figcaption></figure>
+    <figure class="zoom"><img loading="lazy" src="img/ticket.png" alt="Comprobante"><figcaption>Comprobante de reserva</figcaption></figure>
+    <figure class="zoom"><img loading="lazy" src="img/reservas-activas.png" alt="Reservas activas"><figcaption>Reservas activas</figcaption></figure>
+  </div>
+</section>
+
+<section class="autor" id="autor">
+  <img loading="lazy" src="img/rodrigo.png" alt="Rodrigo Sebastian Manrique Esquivel">
+  <div>
+    <p class="eyebrow">Creador del proyecto</p>
+    <h2>Rodrigo Sebastian Manrique Esquivel</h2>
+    <ul>
+      <li><a href="tel:+51951851760">951 851 760</a></li>
+      <li><a href="mailto:rodrigosebastianmanriqueesquivel@gmail.com">rodrigosebastianmanriqueesquivel@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/rodrigo-manrique-esquivel" target="_blank" rel="noopener">linkedin.com/in/rodrigo-manrique-esquivel</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <img src="img/uch.png" alt="Logo UCH">
+  <p>© 2026 Rodrigo Sebastian Manrique Esquivel · Universidad de Ciencias y Humanidades</p>
+</footer>
+
+<div class="lightbox" id="lightbox"><button id="lbClose" aria-label="Cerrar">&times;</button><img id="lbImg" alt=""></div>
+<script src="js/script.js"></script>
+</body>
+</html>

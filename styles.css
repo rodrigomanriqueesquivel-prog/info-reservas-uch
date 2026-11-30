@@ -1,0 +1,110 @@
+:root{--navy:#103060;--blue:#0060b0;--cyan:#00b0d0;--soft:#eef3f9;--text:#1a2433}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+img{max-width:100%}
+body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--text);line-height:1.6;background:#fff}
+h1,h2,h3{font-family:Bitter,Georgia,serif;color:#0b1b33;line-height:1.2}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:10px 5%;background:#fff;border-bottom:1px solid #d9e2ee}
+.brand img{height:46px;display:block}
+nav{display:flex;gap:22px}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{color:var(--blue);border-color:var(--cyan)}
+.menu-btn{display:none;background:none;border:0;font-size:26px;color:var(--navy);cursor:pointer}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:520px;background:var(--soft)}
+.hero-img{background:linear-gradient(rgba(16,48,96,.35),rgba(0,96,176,.25)),url("../img/arquitectura.png") center/cover,var(--navy)}
+.hero-text{padding:60px 7%;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{margin:0 0 10px;color:var(--blue);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.hero h1{font-size:clamp(30px,4vw,46px);margin:0 0 16px}
+.creador{margin-top:8px;font-size:17px}
+.creador strong{color:var(--navy)}
+.link-cta{display:inline-block;margin-top:18px;font-weight:600;text-decoration:none;color:var(--navy)}
+.link-cta span{color:var(--cyan);margin-left:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:50px 5%}
+.card{background:var(--soft);padding:26px 28px 30px;border-bottom:8px solid var(--blue);box-shadow:0 4px 14px rgba(16,48,96,.08)}
+.card:nth-child(even){border-bottom-color:var(--cyan)}
+.card h3{margin:0 0 10px;font-size:24px}
+.card p{margin:0}
+.block{padding:70px 5%}
+.block.alt{background:var(--soft)}
+.block.alt .card{background:#fff}
+.block h2{font-size:clamp(26px,3.2vw,38px);text-align:center;margin:0 0 12px}
+.block h2 em{font-style:normal;color:var(--blue)}
+.lead{text-align:center;max-width:760px;margin:0 auto 34px;font-size:17px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:30px}
+.cols.two{grid-template-columns:repeat(2,1fr)}
+.col{border-top:8px solid #dbe5f1;padding-top:18px}
+.col h3{margin:0 0 8px;font-size:24px}
+.table-wrap{overflow-x:auto;margin:30px auto 0;max-width:1000px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #dbe5f1;vertical-align:top}
+th{width:220px;color:var(--navy)}
+.lista thead th{background:var(--navy);color:#fff;width:auto}
+.ok{background:#d9f3e6;color:#17613a;padding:3px 10px;border-radius:12px;font-size:13px;font-weight:600;white-space:nowrap}
+figure{margin:0}
+.zoom{cursor:zoom-in;margin:34px auto 0;max-width:900px;text-align:center}
+.zoom img{width:100%;height:auto;border:1px solid #d9e2ee;background:#fff}
+figcaption{font-size:14px;color:#5b6880;margin-top:8px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.gallery .zoom{margin:0}
+.gallery img{height:300px;object-fit:contain}
+.autor{display:flex;align-items:center;gap:40px;padding:60px 5%;background:var(--navy);color:#fff}
+.autor img{width:200px;height:200px;border-radius:50%;object-fit:cover;border:5px solid var(--cyan)}
+.autor h2{color:#fff;margin:0 0 14px}
+.autor .eyebrow{color:var(--cyan)}
+.autor ul{list-style:none;margin:0;padding:0}
+.autor li{margin:6px 0}
+.autor a{text-decoration:none;border-bottom:1px solid var(--cyan);word-break:break-all}
+footer{display:flex;align-items:center;gap:20px;justify-content:center;padding:24px 5%;background:#fff;border-top:4px solid var(--cyan);font-size:14px;flex-wrap:wrap}
+footer img{height:38px}
+footer p{margin:0}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:100%;background:#fff}
+.lightbox button{position:absolute;top:14px;right:22px;background:none;border:0;color:#fff;font-size:40px;cursor:pointer}
+@media(max-width:900px){
+.menu-btn{display:block}
+nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid #d9e2ee}
+nav.open{display:flex}
+nav a{padding:12px 5%}
+.hero,.stats,.cols,.cols.two{grid-template-columns:1fr}
+.hero-img{min-height:220px}
+.gallery{grid-template-columns:1fr 1fr}
+.autor{flex-direction:column;text-align:center}
+}
+@media(max-width:520px){.gallery{grid-template-columns:1fr}th{width:130px}}
+
+nav a.btn-manual{background:var(--blue);color:#fff;padding:8px 16px;border-radius:4px;border-bottom:0}
+nav a.btn-manual:hover{background:var(--navy);color:#fff}
+.manual-banner{background:linear-gradient(rgba(16,48,96,.8),rgba(0,96,176,.6)),url("../img/paisaje.jpg") center/cover,var(--navy);color:#fff;padding:46px 5%}
+.manual-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.manual-banner h2{color:#fff;margin:0 0 8px;font-size:clamp(26px,3.4vw,38px)}
+.manual-banner p{margin:0}
+.manual-banner .eyebrow{color:var(--cyan)}
+.btn-descarga{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:var(--navy);font-weight:700;text-decoration:none;padding:16px 28px;border-radius:6px;border-bottom:4px solid var(--cyan);box-shadow:0 6px 18px rgba(0,0,0,.3);white-space:nowrap;transition:transform .15s}
+.btn-descarga:hover{transform:translateY(-2px)}
+.lista{min-width:560px}
+@media(max-width:900px){
+.manual-inner{flex-direction:column;align-items:flex-start}
+.btn-descarga{width:100%}
+nav a.btn-manual{margin:10px 5%;padding:12px;text-align:center}
+}
+@media(max-width:600px){
+body{font-size:15px}
+.topbar{padding:8px 4%}
+.brand img{height:38px}
+.manual-banner{padding:34px 6%}
+.hero{min-height:0}
+.hero-text{padding:36px 6%}
+.stats{padding:30px 5%;gap:18px}
+.block{padding:46px 5%}
+.card{padding:20px 20px 24px}
+.card h3,.col h3{font-size:21px}
+.lead{font-size:16px;margin-bottom:24px}
+.cols{gap:20px}
+.autor{padding:44px 6%;gap:24px}
+.autor img{width:150px;height:150px}
+th,td{padding:10px}
+footer{flex-direction:column;text-align:center}
+.lightbox{padding:8px}
+}
